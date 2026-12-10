@@ -1,0 +1,10 @@
+{
+  // 기본 포매터를 Prettier로 지정
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  // 파일 저장(Ctrl+S) 시 자동으로 코드 정리
+  "editor.formatOnSave": true,
+  // .svelte 파일도 Prettier를 사용하도록 명시
+  "[svelte]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}

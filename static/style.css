@@ -1,0 +1,137 @@
+:root {
+	/* --canvas: #f7f9fb; */
+	--bg: #f9fafc;
+	--surface: #ffffff;
+	--surface-alpha: #ffffffcb;
+	--text: #02050e;
+	--text-muted: #555555;
+	--border: #18181b1f;
+	--accent: #0033b1;
+
+	--font-sans: 'Pretendard', system-ui, sans-serif;
+	--font-mono: ui-monospace, monospace;
+
+	--radius: 8px;
+	--space-sm: 0.5rem;
+	--space-md: 1rem;
+	--space-lg: 2rem;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background-color: var(--bg);
+	color: var(--text);
+	font-family: var(--font-sans);
+	line-height: 1.65; /* <-- 한글 본문은 1.6 ~ 1.75 사이가 가장 읽기 편합니다. */
+	/* padding-top: 2rem; */
+}
+
+.container {
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 3rem 2.25rem;
+}
+
+section {
+	margin-block: 2.5rem;
+}
+h1,
+h2,
+h3 {
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+}
+.muted {
+	color: var(--text-muted);
+}
+hr {
+	border: none;
+	border-top: 1px solid var(--border);
+	margin-block: 2rem;
+}
+
+a {
+	color: var(--accent);
+	text-underline-offset: 3px;
+}
+code {
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+}
+pre {
+	padding: 1rem;
+	border-radius: var(--radius);
+	overflow-x: auto;
+	background-color: var(--surface);
+}
+blockquote {
+	margin-inline: 0;
+	padding: 0.5rem;
+	padding-left: 1rem;
+	border-left: 3px solid var(--accent);
+	background-color: var(--surface);
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm);
+	margin-block: 1rem;
+}
+.stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+}
+.card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: var(--space-md);
+}
+
+.shadow {
+	box-shadow: 0 4px 12px #00000002;
+}
+
+.btn,
+input,
+textarea {
+	font-family: inherit;
+	font-size: 0.9rem;
+	border-radius: var(--radius);
+	border: 1px solid var(--border);
+	padding: 0.4rem 0.6rem;
+}
+
+.btn {
+	cursor: pointer;
+	border: 1px solid var(--border);
+	transition:
+		background-color 0.15s ease,
+		transform 0.1s ease;
+}
+.btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+.tag {
+	background-color: var(--surface);
+	border: 1px solid var(--border);
+	padding: 0.3rem 0.5rem;
+	border-radius: var(--radius);
+}
+.tag.active {
+	background: var(--accent);
+	color: white;
+}
+
+.card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 1.25rem;
+}
