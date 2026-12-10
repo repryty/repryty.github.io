@@ -3,6 +3,8 @@
 	import Header from '#lib/Header.svelte';
 	import type { LayoutProps } from './$types';
 
+	export const prerender = true;
+
 	let { children }: LayoutProps = $props();
 </script>
 
