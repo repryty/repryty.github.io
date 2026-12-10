@@ -1,6 +1,7 @@
 <script lang="ts">
-	import favicon from '#lib/assets/favicon.svg';
+	// import favicon from '#lib/assets/favicon.svg';
 	import Header from '#lib/Header.svelte';
+	import { page } from '$app/state';
 	import type { LayoutProps } from './$types';
 
 	export const prerender = true;
@@ -9,7 +10,8 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<!-- <link rel="icon" href={favicon} /> -->
+	<title>repryty.dev - {page.url.pathname}</title>
 </svelte:head>
 
 <Header />

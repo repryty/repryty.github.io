@@ -3,7 +3,7 @@ const handle_issues = () => {};
 
 const issues = {};
 
-export { variables };
+export { variables }
 
 export const dynamic_private_env = {};
 
@@ -15,7 +15,7 @@ handle_issues(issues);
 
 export function set_env(env) {
 	const issues = {};
-
+	
 	handle_issues(issues);
 }
 
