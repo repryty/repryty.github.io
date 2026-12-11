@@ -57,7 +57,10 @@
 		</p>
 
 		<blockquote>
-			인용문(blockquote) 스타일입니다. 글 중간에 핵심 문장이나 메모를 강조할 때 자주 쓰입니다.
+			인용문(blockquote) 스타일입니다. 글 중간에 핵심 문장이나 메모를 강조할 때 자주 쓰입니다. Lorem
+			ipsum dolor sit amet consectetur adipisicing elit. Autem deleniti, in ipsum minus ex
+			doloribus. Voluptates reiciendis dolorem error possimus facilis aliquam et. Explicabo eius
+			itaque eos et quibusdam! Magni!
 		</blockquote>
 
 		<ul>
@@ -135,3 +138,162 @@ const greeting = (name: string) => {
 		</div>
 	</section>
 </main>
+
+<style>
+	:global(:root) {
+		/* --canvas: #f7f9fb; */
+		--bg: #f9fafc;
+		--surface: #ffffff;
+		--surface-alpha: #ffffffcb;
+		--text: #02050e;
+		--text-muted: #555555;
+		--border: #18181b1f;
+		--accent: #0033b1;
+
+		--font-sans: 'Pretendard', system-ui, sans-serif;
+		--font-mono: ui-monospace, monospace;
+
+		--radius: 0;
+		--space-sm: 0.5rem;
+		--space-md: 1rem;
+		--space-lg: 2rem;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	:global(body) {
+		margin: 0;
+		background-color: var(--bg);
+		color: var(--text);
+		font-family: var(--font-sans);
+		line-height: 1.65; /* <-- 한글 본문은 1.6 ~ 1.75 사이가 가장 읽기 편합니다. */
+		/* padding-top: 2rem; */
+	}
+
+	.container {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 3rem 2.25rem;
+	}
+
+	section {
+		margin-block: 2.5rem;
+	}
+	h1,
+	h2,
+	h3 {
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+	}
+	.muted {
+		color: var(--text-muted);
+	}
+	hr {
+		border: none;
+		border-top: 1px solid var(--border);
+		margin-block: 2rem;
+	}
+
+	a {
+		color: var(--accent);
+		text-underline-offset: 3px;
+	}
+	code {
+		font-family: var(--font-mono);
+		font-size: 0.9em;
+	}
+	pre {
+		padding: 1rem;
+		border-radius: var(--radius);
+		overflow-x: auto;
+		background-color: var(--surface);
+	}
+	blockquote {
+		position: relative; /* ::before/::after의 기준점 */
+		margin-inline: 0;
+		padding: 0.75rem 1rem 0.75rem 2.25rem; /* 왼쪽은 마크 자리만큼 비움 */
+		background-color: var(--surface);
+	}
+	/* 세로 막대: 높이가 내용 따라 변하므로 기울이지 않음 */
+	/* blockquote::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		left: 0;
+		width: 3px;
+		background: var(--accent);
+	} */
+	/* 로고 조각 마크: 크기 고정이라 몇 줄이든 사선이 안정적 */
+	blockquote::after {
+		content: '';
+		position: absolute;
+		top: 0.55rem; /* 첫 줄 높이에 맞춤 */
+		left: 0.75rem;
+		width: 1rem;
+		height: 2rem;
+		background: var(--accent);
+		transform: skewX(-24deg);
+	}
+
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-sm);
+		margin-block: 1rem;
+	}
+	.stack {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-md);
+	}
+	.card-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: var(--space-md);
+	}
+
+	.shadow {
+		box-shadow: 0 4px 12px #00000002;
+	}
+
+	.btn,
+	input,
+	textarea {
+		font-family: inherit;
+		font-size: 0.9rem;
+		border-radius: var(--radius);
+		border: 1px solid var(--border);
+		padding: 0.4rem 0.6rem;
+	}
+
+	.btn {
+		cursor: pointer;
+		border: 1px solid var(--border);
+		transition:
+			background-color 0.15s ease,
+			transform 0.1s ease;
+	}
+	.btn:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+	.tag {
+		background-color: var(--surface);
+		border: 1px solid var(--border);
+		padding: 0.3rem 0.5rem;
+		border-radius: var(--radius);
+	}
+	.tag.active {
+		background: var(--accent);
+		color: white;
+	}
+
+	.card {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		padding: 1.25rem;
+	}
+</style>
