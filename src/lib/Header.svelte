@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import logo from '#lib/assets/repryty_logo.svg';
+	import Logo from './Logo.svelte';
 
 	const navItems = [
 		{ href: '/', label: 'Home' },
@@ -14,14 +14,10 @@
 </script>
 
 <header class="header shadow">
-	<img src={logo} alt="The logo of repryty" class="logo" />
+	<Logo />
 	<nav class="nav">
 		{#each navItems as item (item.href)}
-			<a
-				href={item.href}
-				aria-current={isActive(item.href) ? 'page' : undefined}
-				class={isActive(item.href) ? 'current' : undefined}
-			>
+			<a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
 				{item.label}
 			</a>
 		{/each}
@@ -30,7 +26,7 @@
 
 <style>
 	.header {
-		height: 6rem;
+		height: var(--header-height);
 		background-color: var(--surface-alpha);
 		display: flex;
 		align-items: center;
@@ -38,14 +34,14 @@
 		/* width: 100vw; */
 		top: 0;
 		z-index: 50;
-		padding: 2rem;
+		padding-inline: 2rem;
 		gap: 2rem;
 		font-size: 1.4rem;
 		backdrop-filter: blur(20px);
+		border-bottom: 1px solid var(--border);
 	}
 	.nav {
 		display: flex;
-		justify-content: space-evenly;
 		gap: 1.5rem;
 	}
 	.nav > a {
@@ -53,11 +49,8 @@
 		text-decoration: none;
 		font-weight: 500;
 	}
-	.nav > a.current {
+	.nav > a[aria-current='page'] {
 		color: var(--accent);
 		font-weight: 700;
-	}
-	.logo {
-		height: 3.5rem;
 	}
 </style>

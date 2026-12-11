@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Heading from '#lib/Heading.svelte';
+
 	// 나중에 디자인 수정할 때 상태 변화(hover 외의 active 등)도 테스트해 볼 수 있게 최소한만 넣었어요.
 	let activeTag = $state('All');
 	const tags = ['All', 'Svelte', 'CSS', 'Design'];
@@ -46,6 +48,8 @@
 		<h1>Heading 1 — 사이트 대제목 (약 32~40px)</h1>
 		<h2>Heading 2 — 섹션 제목 (약 24~28px)</h2>
 		<h3>Heading 3 — 카드 / 소제목 (약 18~20px)</h3>
+
+		<Heading id="test1">a</Heading>
 
 		<p>
 			일반 본문 텍스트입니다. 한글과 English, 그리고 숫자 1234가 섞였을 때 어색하지 않은지 확인해
@@ -114,7 +118,7 @@ const greeting = (name: string) => {
 	<section>
 		<h2>4. Cards & Surface (레이아웃 묶음)</h2>
 		<div class="card-grid">
-			<article class="card">
+			<article class="card shadow">
 				<span class="meta">2026. 12. 10 · Project</span>
 				<h3>프로젝트 카드 제목</h3>
 				<p class="muted">
@@ -127,7 +131,7 @@ const greeting = (name: string) => {
 				</div>
 			</article>
 
-			<article class="card">
+			<article class="card shadow">
 				<span class="meta">2026. 12. 08 · Note</span>
 				<h3>두 번째 카드</h3>
 				<p class="muted">
@@ -148,7 +152,8 @@ const greeting = (name: string) => {
 		--text: #02050e;
 		--text-muted: #555555;
 		--border: #18181b1f;
-		--accent: #0033b1;
+		--accent: #275bff;
+		--accent-muted: #b2c4ff;
 
 		--font-sans: 'Pretendard', system-ui, sans-serif;
 		--font-mono: ui-monospace, monospace;
@@ -157,6 +162,8 @@ const greeting = (name: string) => {
 		--space-sm: 0.5rem;
 		--space-md: 1rem;
 		--space-lg: 2rem;
+
+		--header-height: 5rem;
 	}
 
 	* {
@@ -217,23 +224,23 @@ const greeting = (name: string) => {
 		background-color: var(--surface);
 	}
 	/* 세로 막대: 높이가 내용 따라 변하므로 기울이지 않음 */
-	/* blockquote::before {
+	blockquote::before {
 		content: '';
 		position: absolute;
 		inset-block: 0;
 		left: 0;
-		width: 3px;
+		width: 0.25rem;
 		background: var(--accent);
-	} */
+	}
 	/* 로고 조각 마크: 크기 고정이라 몇 줄이든 사선이 안정적 */
 	blockquote::after {
 		content: '';
 		position: absolute;
-		top: 0.55rem; /* 첫 줄 높이에 맞춤 */
-		left: 0.75rem;
-		width: 1rem;
-		height: 2rem;
-		background: var(--accent);
+		top: 1.025rem; /* 첫 줄 높이에 맞춤 */
+		left: 1.1rem;
+		width: 0.55rem;
+		height: 1.1rem;
+		background: var(--accent-muted);
 		transform: skewX(-24deg);
 	}
 
@@ -255,7 +262,7 @@ const greeting = (name: string) => {
 	}
 
 	.shadow {
-		box-shadow: 0 4px 12px #00000002;
+		box-shadow: 0 0.6rem 1.3rem #00000010;
 	}
 
 	.btn,
