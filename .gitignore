@@ -1,31 +1,31 @@
-# Dependency directories
+# Dependencies
 node_modules/
 
-# IDE related
-.idea
+# SvelteKit / Vite generated output
+.svelte-kit/
+/build/
+/.output/
+/package/
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
 
-# Test coverage
-coverage
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Caches
+.eslintcache
+coverage/
 *.lcov
 
-# Optional eslint cache
-.eslintcache
+# IDE
+.idea/
 
-# dotenv environment variables file
-.env
-.env.test
-
-# build output
-.vercel
-
-# OS-specific
+# OS
 .DS_Store
+Thumbs.db
 
-tmp
-packages/svelte/scripts/_baseline/
-
-benchmarking/.profiles
-benchmarking/compare/.results
-benchmarking/compare/.profiles
-benchmarking/compare/results.html
-
+# Misc
+tmp/
