@@ -3,6 +3,7 @@
 	import Header from '#lib/Header.svelte';
 	import { page } from '$app/state';
 	import type { LayoutProps } from './$types';
+	import '../app.css';
 
 	export const prerender = true;
 
