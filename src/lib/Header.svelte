@@ -4,7 +4,9 @@
 
 	const navItems = [
 		{ href: '/', label: 'Home' },
-		{ href: '/design', label: 'Design' }
+		{ href: '/posts', label: 'Posts' },
+		{ href: '/design', label: 'Design' },
+		{ href: '/about', label: 'About' }
 	];
 
 	function isActive(href: string) {
@@ -14,37 +16,45 @@
 </script>
 
 <header class="header shadow">
-	<a href="/"><Logo /></a>
-	<nav class="nav">
-		{#each navItems as item (item.href)}
-			<a
-				href={item.href}
-				aria-current={isActive(item.href) ? 'page' : undefined}
-				data-text={item.label}
-			>
-				{item.label}
-			</a>
-		{/each}
-	</nav>
+	<div class="wrapper">
+		<a href="/"><Logo /></a>
+		<nav class="nav">
+			{#each navItems as item (item.href)}
+				<a
+					href={item.href}
+					aria-current={isActive(item.href) ? 'page' : undefined}
+					data-text={item.label}
+				>
+					{item.label}
+				</a>
+			{/each}
+		</nav>
+	</div>
 </header>
 
 <style>
 	.header {
 		height: var(--header-height);
 		background-color: var(--surface-alpha);
-		display: flex;
-		align-items: center;
 		position: sticky;
 		/* width: 100vw; */
 		top: 0;
 		z-index: 50;
-		padding-inline: 2rem;
-		gap: 2rem;
 		font-size: 1.4rem;
 		backdrop-filter: blur(20px);
 		border-bottom: 1px solid var(--border);
+		display: flex;
+		justify-content: center;
 	}
-	.header > a {
+	.wrapper {
+		width: 100%;
+		max-width: 1000px;
+		gap: 2rem;
+		padding-inline: 1rem;
+		display: flex;
+		align-items: center;
+	}
+	.wrapper > a {
 		display: block;
 	}
 	.nav {

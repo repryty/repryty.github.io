@@ -32,7 +32,7 @@
 	<span class="anchor-wrapper">
 		<button class="anchor" title="단락 링크 복사" aria-label="anchor" onclick={copyHeadingLink}
 		></button>
-		<Tooltip open={copied}>복사 완료!</Tooltip>
+		<Tooltip open={copied} variant="accent">복사 완료!</Tooltip>
 	</span>
 	<a href="#{id}">{@render children()}</a>
 	<!-- <button

@@ -5,8 +5,6 @@
 	import type { LayoutProps } from './$types';
 	import '../app.css';
 
-	export const prerender = true;
-
 	let { children }: LayoutProps = $props();
 </script>
 

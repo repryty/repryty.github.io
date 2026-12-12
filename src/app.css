@@ -25,6 +25,8 @@ http://scripts.sil.org/OFL
 	--border: #18181b1f;
 	--accent: #275bff;
 	--accent-muted: #b2c4ff;
+	--red: #d61313;
+	--green: #03b300;
 
 	--font-sans: 'Pretendard Variable', system-ui, sans-serif;
 	--font-mono: ui-monospace, monospace;
@@ -53,7 +55,7 @@ body {
 .container {
 	max-width: 720px;
 	margin: 0 auto;
-	padding: 3rem 2.25rem;
+	padding: 3rem 1.25rem;
 }
 
 section {

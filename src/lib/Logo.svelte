@@ -13,7 +13,7 @@
 
 <style>
 	.logo {
-		height: 3.5rem;
+		height: 3rem;
 		color: var(--accent);
 		display: block;
 	}
