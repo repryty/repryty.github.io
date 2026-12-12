@@ -15,5 +15,6 @@
 	.logo {
 		height: 3.5rem;
 		color: var(--accent);
+		display: block;
 	}
 </style>

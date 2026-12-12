@@ -14,10 +14,14 @@
 </script>
 
 <header class="header shadow">
-	<Logo />
+	<a href="/"><Logo /></a>
 	<nav class="nav">
 		{#each navItems as item (item.href)}
-			<a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+			<a
+				href={item.href}
+				aria-current={isActive(item.href) ? 'page' : undefined}
+				data-text={item.label}
+			>
 				{item.label}
 			</a>
 		{/each}
@@ -40,6 +44,9 @@
 		backdrop-filter: blur(20px);
 		border-bottom: 1px solid var(--border);
 	}
+	.header > a {
+		display: block;
+	}
 	.nav {
 		display: flex;
 		gap: 1.5rem;
@@ -48,9 +55,20 @@
 		color: var(--text);
 		text-decoration: none;
 		font-weight: 500;
+		transition:
+			0.3s ease color,
+			0.3s ease font-weight;
+		display: inline-flex;
+		flex-direction: column;
 	}
 	.nav > a[aria-current='page'] {
 		color: var(--accent);
 		font-weight: 700;
+	}
+	nav > a::after {
+		content: attr(data-text);
+		font-weight: 700;
+		height: 0;
+		visibility: hidden;
 	}
 </style>
