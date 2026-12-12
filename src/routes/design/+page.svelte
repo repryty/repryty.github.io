@@ -140,6 +140,9 @@ const greeting = (name: string) => {
 				<a href="#top" class="card-link">자세히 보기 →</a>
 			</article>
 		</div>
+		<br />
+		<hr />
+		Page by Google Gemini 4 Hydrogen
 	</section>
 </main>
 
